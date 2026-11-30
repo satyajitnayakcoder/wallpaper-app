@@ -8,27 +8,27 @@
   <style>
     :root {
       --bg: #040407;
-      --glass-ultra-light: rgba(255, 255, 255, 0.05);
-      --glass-light: rgba(255, 255, 255, 0.09);
-      --glass-medium: rgba(255, 255, 255, 0.14);
+      --glass-ultra-light: rgba(255, 255, 255, 0.06);
+      --glass-light: rgba(255, 255, 255, 0.1);
+      --glass-medium: rgba(255, 255, 255, 0.15);
       --glass-active: rgba(255, 255, 255, 0.26);
-      --glass-dark: rgba(16, 16, 24, 0.36);
-      --glass-sheet: rgba(14, 14, 22, 0.56);
+      --glass-dark: rgba(16, 16, 24, 0.72);
+      --glass-sheet: rgba(14, 14, 22, 0.84);
 
       --border: rgba(255, 255, 255, 0.16);
-      --border-bright: rgba(255, 255, 255, 0.36);
-      --rim-top: inset 0 1px 1px rgba(255, 255, 255, 0.28);
-      --rim-active: inset 0 1px 1px rgba(255, 255, 255, 0.55), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+      --border-bright: rgba(255, 255, 255, 0.34);
+      --rim-top: inset 0 1px 1px rgba(255, 255, 255, 0.24);
+      --rim-active: inset 0 1px 1px rgba(255, 255, 255, 0.45);
 
       --text: #ffffff;
       --muted: rgba(242, 242, 252, 0.72);
       --heart: #ff3b5c;
       --danger: #ff5449;
 
-      --blur: blur(26px) saturate(195%);
-      --blur-strong: blur(36px) saturate(215%);
-      --shadow-glass: 0 16px 40px rgba(0, 0, 0, 0.52);
-      --shadow-glow: 0 8px 24px rgba(255, 255, 255, 0.12);
+      --blur: blur(12px) saturate(145%);
+      --blur-strong: blur(16px) saturate(155%);
+      --shadow-glass: 0 10px 24px rgba(0, 0, 0, 0.42);
+      --shadow-glow: 0 6px 18px rgba(255, 255, 255, 0.1);
       --safe-bottom: env(safe-area-inset-bottom, 12px);
     }
 
@@ -56,37 +56,39 @@
       pointer-events: none;
       overflow: hidden;
       background: #040407;
+      transform: translateZ(0);
     }
 
     .ambient-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.65;
+      filter: blur(48px);
+      opacity: 0.5;
+      will-change: transform;
     }
 
     .orb-1 {
-      width: 360px;
-      height: 360px;
-      top: -90px;
-      left: -80px;
-      background: radial-gradient(circle, rgba(135, 160, 255, 0.36), transparent 70%);
+      width: 300px;
+      height: 300px;
+      top: -80px;
+      left: -70px;
+      background: radial-gradient(circle, rgba(135, 160, 255, 0.32), transparent 70%);
     }
 
     .orb-2 {
-      width: 400px;
-      height: 400px;
+      width: 320px;
+      height: 320px;
       top: 28%;
-      right: -120px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+      right: -100px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
     }
 
     .orb-3 {
-      width: 380px;
-      height: 380px;
-      bottom: -100px;
+      width: 300px;
+      height: 300px;
+      bottom: -90px;
       left: 10%;
-      background: radial-gradient(circle, rgba(95, 200, 235, 0.28), transparent 70%);
+      background: radial-gradient(circle, rgba(95, 200, 235, 0.24), transparent 70%);
     }
 
     .hidden {
@@ -139,8 +141,6 @@
       padding: 3px 10px;
       border-radius: 999px;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       box-shadow: var(--rim-top);
       color: var(--muted);
@@ -166,8 +166,6 @@
       padding: 3px;
       border-radius: 50%;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border-bright);
       box-shadow: var(--shadow-glass), var(--rim-active);
       display: grid;
@@ -192,8 +190,6 @@
       padding: 8px 14px;
       border-radius: 14px;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--rim-top);
@@ -201,7 +197,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.15s ease;
     }
 
     .avatar-pick-btn:active {
@@ -224,17 +220,15 @@
     .solid-input, .solid-select, .solid-textarea {
       width: 100%;
       background: var(--glass-ultra-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
       border-radius: 15px;
       padding: 12px 14px;
       color: var(--text);
       font-size: 0.92rem;
       outline: none;
-      transition: all 0.2s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
       font-family: inherit;
     }
 
@@ -256,7 +250,6 @@
     .solid-input:focus, .solid-select:focus, .solid-textarea:focus {
       border-color: var(--border-bright);
       background: var(--glass-medium);
-      box-shadow: var(--shadow-glow), var(--rim-active);
     }
 
     .style-pills {
@@ -269,15 +262,13 @@
       padding: 6px 13px;
       border-radius: 999px;
       background: var(--glass-ultra-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       box-shadow: var(--rim-top);
       color: var(--muted);
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .style-pill.active {
@@ -300,8 +291,6 @@
       padding: 13px 16px;
       border-radius: 16px;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.14));
-      backdrop-filter: var(--blur-strong);
-      -webkit-backdrop-filter: var(--blur-strong);
       border: 1px solid var(--border-bright);
       box-shadow: var(--shadow-glass), var(--rim-active);
       color: #ffffff;
@@ -309,7 +298,7 @@
       font-weight: 700;
       letter-spacing: 0.2px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
 
     .primary-btn:active {
@@ -321,12 +310,13 @@
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(12, 12, 18, 0.38);
-      backdrop-filter: var(--blur-strong);
-      -webkit-backdrop-filter: var(--blur-strong);
+      background: rgba(12, 12, 18, 0.68);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
       padding: 12px 14px;
+      transform: translateZ(0);
     }
 
     .brand-row {
@@ -352,15 +342,13 @@
       height: 36px;
       border-radius: 50%;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border-bright);
       box-shadow: var(--rim-active);
       color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
 
     .plus-btn:active {
@@ -373,6 +361,7 @@
       gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
       margin-top: 10px;
     }
 
@@ -385,15 +374,13 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--glass-ultra-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       box-shadow: var(--rim-top);
       color: var(--muted);
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .cat-chip.active {
@@ -415,8 +402,6 @@
     .search-wrap input {
       width: 100%;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--rim-top);
@@ -451,6 +436,7 @@
       gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
       margin-top: 9px;
     }
 
@@ -467,6 +453,7 @@
       column-count: 2;
       column-gap: 10px;
       padding: 12px;
+      touch-action: pan-y;
     }
 
     @media (min-width: 640px) {
@@ -483,8 +470,6 @@
       border-radius: 22px;
       overflow: hidden;
       background: var(--glass-dark);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--shadow-glass), var(--rim-top);
@@ -492,7 +477,8 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      contain: layout style;
+      transition: transform 0.12s ease;
     }
 
     .wall-item:active {
@@ -510,24 +496,22 @@
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
-      background: var(--glass-ultra-light);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
     }
 
     .wall-item img {
       width: 100%;
       height: auto;
       display: block;
+      content-visibility: auto;
     }
 
     .res-pill {
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(18, 18, 28, 0.42);
-      backdrop-filter: blur(18px) saturate(190%);
-      -webkit-backdrop-filter: blur(18px) saturate(190%);
+      background: rgba(14, 14, 22, 0.72);
       border: 1px solid var(--border-bright);
       box-shadow: var(--rim-top);
       color: #ffffff;
@@ -578,8 +562,6 @@
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       box-shadow: var(--rim-top);
       color: var(--text);
       display: grid;
@@ -600,9 +582,9 @@
       position: fixed;
       inset: 0;
       z-index: 55;
-      background: rgba(4, 4, 8, 0.46);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(4, 4, 8, 0.56);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -617,13 +599,14 @@
       max-width: 480px;
       max-height: 92dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--glass-sheet);
       backdrop-filter: var(--blur-strong);
       -webkit-backdrop-filter: var(--blur-strong);
       border-top: 1px solid var(--border-bright);
       border-left: 1px solid var(--border);
       border-right: 1px solid var(--border);
-      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.65), var(--rim-active);
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.6), var(--rim-active);
       border-radius: 28px 28px 0 0;
       padding: 18px 16px calc(22px + var(--safe-bottom));
     }
@@ -668,8 +651,6 @@
       height: 30px;
       border-radius: 50%;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--rim-top);
@@ -722,8 +703,6 @@
       padding: 13px 14px;
       border-radius: 17px;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--rim-top);
@@ -735,7 +714,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.2s ease;
+      transition: background-color 0.15s ease;
     }
 
     .menu-option-btn:active {
@@ -787,8 +766,6 @@
       padding: 12px 8px;
       border-radius: 17px;
       background: var(--glass-ultra-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       box-shadow: var(--rim-top);
       color: var(--muted);
@@ -799,7 +776,7 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .create-toggle-btn.active {
@@ -813,14 +790,12 @@
       border: 1.5px dashed var(--border-bright);
       border-radius: 20px;
       background: var(--glass-ultra-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       box-shadow: var(--rim-top);
       padding: 20px 14px;
       text-align: center;
       cursor: pointer;
       margin-bottom: 12px;
-      transition: all 0.2s ease;
+      transition: background-color 0.15s ease;
     }
 
     .upload-dropzone:active {
@@ -846,8 +821,6 @@
       border-radius: 20px;
       overflow: hidden;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border-bright);
       box-shadow: var(--shadow-glass), var(--rim-active);
       max-height: 236px;
@@ -873,8 +846,6 @@
       padding: 10px 13px;
       border-radius: 15px;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--rim-top);
@@ -901,8 +872,6 @@
       padding: 18px;
       border-radius: 24px;
       background: var(--glass-dark);
-      backdrop-filter: var(--blur-strong);
-      -webkit-backdrop-filter: var(--blur-strong);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--shadow-glass), var(--rim-top);
@@ -931,8 +900,6 @@
       flex-shrink: 0;
       border-radius: 50%;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border-bright);
       box-shadow: var(--rim-active);
       display: grid;
@@ -978,8 +945,6 @@
       padding: 7px 11px;
       border-radius: 999px;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--rim-top);
@@ -999,8 +964,6 @@
       padding: 10px 8px;
       border-radius: 16px;
       background: var(--glass-ultra-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       box-shadow: var(--rim-top);
       text-align: center;
@@ -1022,6 +985,7 @@
       gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .profile-tabs::-webkit-scrollbar {
@@ -1033,6 +997,7 @@
       gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
       margin-bottom: 12px;
       padding-bottom: 2px;
     }
@@ -1046,15 +1011,13 @@
       padding: 5px 12px;
       border-radius: 999px;
       background: var(--glass-ultra-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       box-shadow: var(--rim-top);
       color: var(--muted);
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .saved-cat-pill.active {
@@ -1075,8 +1038,6 @@
       padding: 14px;
       border-radius: 20px;
       background: var(--glass-dark);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--shadow-glass), var(--rim-top);
@@ -1102,6 +1063,7 @@
       gap: 8px;
       padding: 0 16px;
       pointer-events: none;
+      transform: translateZ(0);
     }
 
     .nav-capsule {
@@ -1109,12 +1071,12 @@
       height: 36px;
       padding: 0 14px;
       border-radius: 999px;
-      background: rgba(18, 18, 28, 0.42);
-      backdrop-filter: var(--blur-strong);
-      -webkit-backdrop-filter: var(--blur-strong);
+      background: rgba(18, 18, 28, 0.76);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), var(--rim-top);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), var(--rim-top);
       color: var(--muted);
       font-size: 0.74rem;
       font-weight: 700;
@@ -1123,7 +1085,7 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .nav-capsule svg {
@@ -1143,9 +1105,9 @@
       position: fixed;
       inset: 0;
       z-index: 65;
-      background: rgba(6, 6, 10, 0.72);
-      backdrop-filter: var(--blur-strong);
-      -webkit-backdrop-filter: var(--blur-strong);
+      background: rgba(6, 6, 10, 0.86);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       display: none;
       flex-direction: column;
       justify-content: space-between;
@@ -1168,10 +1130,8 @@
       padding: 8px;
       border-radius: 22px;
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border-bright);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), var(--rim-active);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), var(--rim-active);
       max-width: 100%;
       max-height: 100%;
       display: flex;
@@ -1194,16 +1154,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(16, 16, 24, 0.36);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
+      background: rgba(16, 16, 24, 0.68);
       border-bottom: 1px solid var(--border);
     }
 
     .solid-pill-btn {
       background: var(--glass-light);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
       border: 1px solid var(--border);
       border-top-color: var(--border-bright);
       box-shadow: var(--rim-top);
@@ -1218,8 +1174,6 @@
     .preview-controls {
       padding: 14px 16px calc(14px + var(--safe-bottom));
       background: var(--glass-sheet);
-      backdrop-filter: var(--blur-strong);
-      -webkit-backdrop-filter: var(--blur-strong);
       border-top: 1px solid var(--border-bright);
       box-shadow: var(--rim-top);
       display: flex;
@@ -1256,18 +1210,16 @@
       transform: translateX(-50%) translateY(-16px);
       opacity: 0;
       z-index: 100;
-      background: rgba(24, 24, 36, 0.52);
-      backdrop-filter: var(--blur-strong);
-      -webkit-backdrop-filter: var(--blur-strong);
+      background: rgba(20, 20, 30, 0.88);
       color: #fff;
       border: 1px solid var(--border-bright);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), var(--rim-active);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), var(--rim-active);
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
     .toast.show {
@@ -1678,6 +1630,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1688,6 +1641,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1698,6 +1652,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1708,6 +1663,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1718,6 +1674,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1728,6 +1685,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1738,6 +1696,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1748,6 +1707,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1758,6 +1718,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1768,6 +1729,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1778,6 +1740,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1788,6 +1751,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1798,6 +1762,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1808,6 +1773,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1818,6 +1784,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1493246507139-91e8fad2e17e?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1493246507139-91e8fad2e17e?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1828,6 +1795,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1838,6 +1806,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1848,6 +1817,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1858,6 +1828,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1868,6 +1839,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1878,6 +1850,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1888,6 +1861,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=95"
       },
       {
@@ -1898,6 +1872,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1908,6 +1883,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "2160×3840",
+        thumbUrl: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1440&q=95"
       },
       {
@@ -1918,6 +1894,7 @@
         author: "Aura Wallpapers",
         resBadge: "4K",
         ratioLabel: "3840×2160",
+        thumbUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=82",
         url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=95"
       }
     ];
@@ -2219,7 +2196,7 @@
       }
 
       renderAllViews();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
 
     function renderCats() {
@@ -2248,11 +2225,12 @@
     function createCardHTML(w) {
       const liked = savedIds.includes(w.id);
       const resTag = w.resBadge ? `<span class="res-pill">${w.resBadge}</span>` : "";
+      const cardImgSrc = w.thumbUrl || w.url;
       return `
         <div class="wall-item" onclick="openPreview(${w.id})">
           <div class="wall-img-wrap">
             ${resTag}
-            <img src="${w.url}" alt="${w.title}" loading="lazy" onerror="handleImgError(${w.id}, this)" />
+            <img src="${cardImgSrc}" alt="${w.title}" loading="lazy" decoding="async" onerror="handleImgError(${w.id}, this)" />
           </div>
           <div class="wall-meta">
             <div style="min-width: 0;">
@@ -2377,9 +2355,13 @@
     }
 
     function renderAllViews() {
-      renderHomeGrid();
-      renderSearchGrid();
-      renderProfileView();
+      if (currentView === "home") {
+        renderHomeGrid();
+      } else if (currentView === "search") {
+        renderSearchGrid();
+      } else if (currentView === "profile") {
+        renderProfileView();
+      }
     }
 
     function toggleSave(id, e) {
