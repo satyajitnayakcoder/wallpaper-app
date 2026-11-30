@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050508" />
+  <title>Aura Wallpapers — 4K Glassmorphism Wallpaper Studio</title>
+  <style>
+    :root {
+      --bg: #040407;
+      --glass-ultra-light: rgba(255, 255, 255, 0.05);
+      --glass-light: rgba(255, 255, 255, 0.09);
+      --glass-medium: rgba(255, 255, 255, 0.14);
+      --glass-active: rgba(255, 255, 255, 0.26);
+      --glass-dark: rgba(16, 16, 24, 0.36);
+      --glass-sheet: rgba(14, 14, 22, 0.56);
+
+      --border: rgba(255, 255, 255, 0.16);
+      --border-bright: rgba(255, 255, 255, 0.36);
+      --rim-top: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      --rim-active: inset 0 1px 1px rgba(255, 255, 255, 0.55), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+
+      --text: #ffffff;
+      --muted: rgba(242, 242, 252, 0.72);
+      --heart: #ff3b5c;
+      --danger: #ff5449;
+
+      --blur: blur(26px) saturate(195%);
+      --blur-strong: blur(36px) saturate(215%);
+      --shadow-glass: 0 16px 40px rgba(0, 0, 0, 0.52);
+      --shadow-glow: 0 8px 24px rgba(255, 255, 255, 0.12);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-bottom: calc(82px + var(--safe-bottom));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: #040407;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.65;
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      top: -90px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(135, 160, 255, 0.36), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      top: 28%;
+      right: -120px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      bottom: -100px;
+      left: 10%;
+      background: radial-gradient(circle, rgba(95, 200, 235, 0.28), transparent 70%);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .welcome-gate {
+      min-height: 100dvh;
+      padding: 24px 16px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 26px 22px;
+      border-radius: 28px;
+      background: var(--glass-dark);
+      backdrop-filter: var(--blur-strong);
+      -webkit-backdrop-filter: var(--blur-strong);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--shadow-glass), var(--rim-top);
+    }
+
+    .welcome-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .tag-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-top);
+      color: var(--muted);
+    }
+
+    .welcome-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .avatar-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .setup-avatar-box {
+      width: 66px;
+      height: 66px;
+      padding: 3px;
+      border-radius: 50%;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--shadow-glass), var(--rim-active);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .setup-avatar-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-pick-btn {
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--rim-top);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .avatar-pick-btn:active {
+      background: var(--glass-active);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .solid-input, .solid-select, .solid-textarea {
+      width: 100%;
+      background: var(--glass-ultra-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      border-radius: 15px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .solid-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    .solid-select option {
+      background: #0d0d15;
+      color: #ffffff;
+    }
+
+    .solid-input::placeholder, .solid-textarea::placeholder {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .solid-input:focus, .solid-select:focus, .solid-textarea:focus {
+      border-color: var(--border-bright);
+      background: var(--glass-medium);
+      box-shadow: var(--shadow-glow), var(--rim-active);
+    }
+
+    .style-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .style-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--glass-ultra-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-top);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .style-pill.active {
+      background: var(--glass-active);
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-glow), var(--rim-active);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .error-msg {
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      color: var(--danger);
+      min-height: 16px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.14));
+      backdrop-filter: var(--blur-strong);
+      -webkit-backdrop-filter: var(--blur-strong);
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--shadow-glass), var(--rim-active);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .primary-btn:active {
+      background: rgba(255, 255, 255, 0.34);
+      transform: scale(0.99);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(12, 12, 18, 0.38);
+      backdrop-filter: var(--blur-strong);
+      -webkit-backdrop-filter: var(--blur-strong);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .screen-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .plus-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--rim-active);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .plus-btn:active {
+      background: var(--glass-active);
+      transform: scale(0.95);
+    }
+
+    .cats {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 10px;
+    }
+
+    .cats::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      flex: 0 0 auto;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass-ultra-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-top);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-chip.active {
+      background: var(--glass-active);
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-glow), var(--rim-active);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .search-panel {
+      margin-top: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--rim-top);
+      border-radius: 15px;
+      padding: 10px 14px 10px 36px;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--border-bright);
+      background: var(--glass-medium);
+    }
+
+    .search-svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke: var(--muted);
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 9px;
+    }
+
+    .tag-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .view-section {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .masonry {
+      column-count: 2;
+      column-gap: 10px;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .masonry {
+        column-count: 3;
+        column-gap: 14px;
+      }
+    }
+
+    .wall-item {
+      break-inside: avoid;
+      margin-bottom: 10px;
+      padding: 6px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--glass-dark);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--shadow-glass), var(--rim-top);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .wall-item:active {
+      transform: scale(0.99);
+    }
+
+    @media (min-width: 640px) {
+      .wall-item {
+        margin-bottom: 14px;
+      }
+    }
+
+    .wall-img-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--glass-ultra-light);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .wall-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .res-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(18, 18, 28, 0.42);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--rim-top);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .wall-meta {
+      padding: 8px 6px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wall-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wall-sub {
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .dots-btn, .like-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      box-shadow: var(--rim-top);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .dots-btn:active, .like-btn:active {
+      background: var(--glass-active);
+    }
+
+    .like-btn.liked svg {
+      fill: var(--heart);
+      stroke: var(--heart);
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(4, 4, 8, 0.46);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .create-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--glass-sheet);
+      backdrop-filter: var(--blur-strong);
+      -webkit-backdrop-filter: var(--blur-strong);
+      border-top: 1px solid var(--border-bright);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.65), var(--rim-active);
+      border-radius: 28px 28px 0 0;
+      padding: 18px 16px calc(22px + var(--safe-bottom));
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .sheet-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .mail-corner-link {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--glass-light);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--rim-top);
+      word-break: break-all;
+    }
+
+    .close-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--rim-top);
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .settings-box {
+      padding: 14px;
+      border-radius: 20px;
+      background: var(--glass-ultra-light);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-top);
+      margin-bottom: 14px;
+    }
+
+    .settings-box-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .insta-follow-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: var(--glass-light);
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--rim-active);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .menu-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-option-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 17px;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--rim-top);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .menu-option-btn:active {
+      background: var(--glass-active);
+    }
+
+    .menu-option-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--glass-ultra-light);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-top);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .menu-option-btn.saved-active .menu-icon-badge {
+      background: var(--glass-active);
+      border-color: var(--border-bright);
+      box-shadow: var(--rim-active);
+      color: #ffffff;
+    }
+
+    .menu-option-btn.danger {
+      color: var(--danger);
+    }
+
+    .menu-option-btn.danger .menu-icon-badge {
+      color: var(--danger);
+      border-color: rgba(255, 84, 73, 0.38);
+    }
+
+    .create-toggles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .create-toggle-btn {
+      padding: 12px 8px;
+      border-radius: 17px;
+      background: var(--glass-ultra-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-top);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .create-toggle-btn.active {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.14));
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-glow), var(--rim-active);
+      color: #ffffff;
+    }
+
+    .upload-dropzone {
+      border: 1.5px dashed var(--border-bright);
+      border-radius: 20px;
+      background: var(--glass-ultra-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      box-shadow: var(--rim-top);
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .upload-dropzone:active {
+      background: var(--glass-light);
+    }
+
+    .upload-dropzone p {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .upload-dropzone span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .upload-preview-box {
+      margin-bottom: 12px;
+      padding: 8px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--shadow-glass), var(--rim-active);
+      max-height: 236px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .upload-preview-box img, .upload-preview-box canvas {
+      max-width: 100%;
+      max-height: 218px;
+      border-radius: 13px;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .auto-cat-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 13px;
+      border-radius: 15px;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--rim-top);
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+    }
+
+    .auto-cat-banner strong {
+      color: #ffffff;
+    }
+
+    .auto-cat-banner span {
+      color: var(--muted);
+    }
+
+    .profile-wrap {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .profile-card {
+      padding: 18px;
+      border-radius: 24px;
+      background: var(--glass-dark);
+      backdrop-filter: var(--blur-strong);
+      -webkit-backdrop-filter: var(--blur-strong);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--shadow-glass), var(--rim-top);
+    }
+
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-ring {
+      width: 54px;
+      height: 54px;
+      padding: 2px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--rim-active);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .profile-btn-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .edit-pill {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--rim-top);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      padding: 10px 8px;
+      border-radius: 16px;
+      background: var(--glass-ultra-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-top);
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .profile-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .profile-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .saved-cat-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+    }
+
+    .saved-cat-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .saved-cat-pill {
+      flex: 0 0 auto;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--glass-ultra-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-top);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .saved-cat-pill.active {
+      background: var(--glass-active);
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-glow), var(--rim-active);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .boards-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .board-card {
+      padding: 14px;
+      border-radius: 20px;
+      background: var(--glass-dark);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--shadow-glass), var(--rim-top);
+    }
+
+    .board-card h4 {
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .board-card p {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .capsule-dock {
+      position: fixed;
+      inset: auto 0 calc(10px + var(--safe-bottom)) 0;
+      z-index: 35;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .nav-capsule {
+      pointer-events: auto;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(18, 18, 28, 0.42);
+      backdrop-filter: var(--blur-strong);
+      -webkit-backdrop-filter: var(--blur-strong);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), var(--rim-top);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-capsule svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+    }
+
+    .nav-capsule.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.16));
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-glow), var(--rim-active);
+      color: #ffffff;
+    }
+
+    .preview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(6, 6, 10, 0.72);
+      backdrop-filter: var(--blur-strong);
+      -webkit-backdrop-filter: var(--blur-strong);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .preview-modal.open {
+      display: flex;
+    }
+
+    .preview-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .preview-glass-frame {
+      padding: 8px;
+      border-radius: 22px;
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), var(--rim-active);
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: calc(100dvh - 190px);
+      width: auto;
+      height: auto;
+      border-radius: 15px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .preview-top {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(16, 16, 24, 0.36);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .solid-pill-btn {
+      background: var(--glass-light);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-bright);
+      box-shadow: var(--rim-top);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preview-controls {
+      padding: 14px 16px calc(14px + var(--safe-bottom));
+      background: var(--glass-sheet);
+      backdrop-filter: var(--blur-strong);
+      -webkit-backdrop-filter: var(--blur-strong);
+      border-top: 1px solid var(--border-bright);
+      box-shadow: var(--rim-top);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preview-info h3 {
+      font-size: 0.96rem;
+    }
+
+    .preview-info span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 46px 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      opacity: 0;
+      z-index: 100;
+      background: rgba(24, 24, 36, 0.52);
+      backdrop-filter: var(--blur-strong);
+      -webkit-backdrop-filter: var(--blur-strong);
+      color: #fff;
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), var(--rim-active);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <input
+    type="file"
+    id="profilePicInput"
+    accept="image/*"
+    class="hidden"
+    onchange="handleProfilePicUpload(event)"
+  />
+
+  <div class="welcome-gate" id="welcomeGate">
+    <div class="welcome-card">
+      <div class="welcome-top">
+        <div class="brand">Aura Wallpapers <span class="tag-badge">4K Glass</span></div>
+      </div>
+
+      <p class="welcome-sub">
+        Add your profile picture and name to search descriptive wallpapers, caption your own uploads, and auto-organize saved photos.
+      </p>
+
+      <div class="avatar-picker-row">
+        <div class="setup-avatar-box" id="setupAvatarBox" onclick="document.getElementById('profilePicInput').click()">
+          A
+        </div>
+        <div>
+          <button type="button" class="avatar-pick-btn" onclick="document.getElementById('profilePicInput').click()">
+            Add Profile Picture
+          </button>
+          <div class="profile-sub" style="margin-top:4px;">Pick any photo from gallery</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="userNameInput">Your Name</label>
+        <input
+          class="solid-input"
+          type="text"
+          id="userNameInput"
+          placeholder="Enter your name"
+          maxlength="32"
+          oninput="syncSetupInitial()"
+          onkeydown="if(event.key==='Enter') createProfileAndEnter()"
+        />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Preferred Category</label>
+        <div class="style-pills">
+          <button type="button" class="style-pill active" onclick="selectVibe(this, 'All')">All</button>
+          <button type="button" class="style-pill" onclick="selectVibe(this, 'AMOLED')">AMOLED</button>
+          <button type="button" class="style-pill" onclick="selectVibe(this, 'Nature')">Nature</button>
+          <button type="button" class="style-pill" onclick="selectVibe(this, 'Neon')">Neon</button>
+          <button type="button" class="style-pill" onclick="selectVibe(this, '3D')">3D</button>
+          <button type="button" class="style-pill" onclick="selectVibe(this, 'Minimal')">Minimal</button>
+        </div>
+      </div>
+
+      <div class="error-msg" id="nameError"></div>
+
+      <button class="primary-btn" onclick="createProfileAndEnter()">Save Profile & Enter Home</button>
+    </div>
+  </div>
+
+  <div class="hidden" id="mainApp">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand">Aura Wallpapers <span class="tag-badge" id="headerBadge">Home</span></div>
+
+        <div class="header-right">
+          <span class="screen-hint" id="headerHint">4K • Smart Search</span>
+          <button class="plus-btn" onclick="openCreateSheet()" aria-label="Start creating new">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cats" id="catList"></div>
+
+      <div class="search-panel hidden" id="searchPanel">
+        <div class="search-wrap">
+          <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search by scene, mountain, neon, ocean, desert, caption..." oninput="renderSearchGrid()" />
+        </div>
+        <div class="tag-row" id="quickTags"></div>
+      </div>
+    </header>
+
+    <main class="view-section" id="viewHome">
+      <div class="masonry" id="homeGrid"></div>
+    </main>
+
+    <section class="view-section hidden" id="viewSearch">
+      <div class="masonry" id="searchGrid"></div>
+    </section>
+
+    <section class="view-section hidden" id="viewProfile">
+      <div class="profile-wrap">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-identity">
+              <div class="avatar-ring" id="profileAvatarBox" onclick="document.getElementById('profilePicInput').click()" title="Tap to change profile picture">A</div>
+              <div style="min-width: 0;">
+                <div class="profile-title" id="displayProfileName">Aura User</div>
+                <div class="profile-sub" id="displayProfileMeta">4K Creator Profile</div>
+              </div>
+            </div>
+            <div class="profile-btn-group">
+              <button class="edit-pill" onclick="document.getElementById('profilePicInput').click()">Photo</button>
+              <button class="edit-pill" onclick="editProfileName()">Edit Name</button>
+              <button class="edit-pill" onclick="openSettingsSheet()">Settings</button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-val" id="statPins">0</div>
+              <div class="stat-lbl">My 4K Pins</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statSaved">0</div>
+              <div class="stat-lbl">Saved</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statBoards">0</div>
+              <div class="stat-lbl">Boards</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-tabs">
+          <button class="cat-chip active" id="pTabPins" onclick="switchProfileTab('pins')">My Pins</button>
+          <button class="cat-chip" id="pTabSaved" onclick="switchProfileTab('saved')">Saved</button>
+          <button class="cat-chip" id="pTabBoards" onclick="switchProfileTab('boards')">Boards</button>
+        </div>
+
+        <div id="profileContentArea"></div>
+      </div>
+    </section>
+
+    <nav class="capsule-dock" aria-label="Primary Navigation">
+      <button class="nav-capsule active" id="capHome" onclick="switchView('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-capsule" id="capSearch" onclick="switchView('search')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search</span>
+      </button>
+
+      <button class="nav-capsule" id="capProfile" onclick="switchView('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- SETTINGS SHEET WITH EMAIL IN TOP-RIGHT CORNER, GMAIL FEEDBACK & INSTAGRAM FOLLOW -->
+  <div class="sheet-backdrop" id="settingsSheetBackdrop" onclick="if(event.target===this) closeSettingsSheet()">
+    <div class="create-sheet">
+      <div class="sheet-header">
+        <div class="sheet-title">Settings</div>
+        <div class="sheet-top-right">
+          <a class="mail-corner-link" href="mailto:satyajitnayak.in@gmail.com">satyajitnayak.in@gmail.com</a>
+          <button class="close-circle" onclick="closeSettingsSheet()">✕</button>
+        </div>
+      </div>
+
+      <div class="settings-box">
+        <div class="settings-box-title">Send Feedback via Gmail</div>
+        <div class="field-group" style="margin-bottom:10px;">
+          <textarea
+            class="solid-textarea"
+            id="feedbackTextInput"
+            placeholder="Type your feedback, suggestions, or message for Satyajit..."
+          ></textarea>
+        </div>
+        <button class="primary-btn" onclick="sendFeedbackViaGmail()">Send Feedback via Gmail</button>
+      </div>
+
+      <div class="settings-box" style="margin-bottom:0;">
+        <div class="settings-box-title">Follow on Instagram</div>
+        <p class="profile-sub">Connect with the creator on Instagram</p>
+        <a
+          class="insta-follow-btn"
+          href="https://www.instagram.com/realsatyaaa/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Follow @realsatyaaa</span>
+          <span style="font-size:0.75rem;color:var(--muted);">Instagram ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="postMenuBackdrop" onclick="if(event.target===this) closePostMenu()">
+    <div class="create-sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="postMenuTitle">Post Options</div>
+        <button class="close-circle" onclick="closePostMenu()">✕</button>
+      </div>
+      <div class="menu-option-list" id="postMenuOptions"></div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="createSheetBackdrop" onclick="if(event.target===this) closeCreateSheet()">
+    <div class="create-sheet">
+      <div class="sheet-header">
+        <div class="sheet-title">Start creating new</div>
+        <button class="close-circle" onclick="closeCreateSheet()">✕</button>
+      </div>
+
+      <div class="create-toggles">
+        <button class="create-toggle-btn active" id="togPin" onclick="setCreateMode('pin')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Pin</span>
+        </button>
+
+        <button class="create-toggle-btn" id="togCollage" onclick="setCreateMode('collage')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Collage</span>
+        </button>
+
+        <button class="create-toggle-btn" id="togBoard" onclick="setCreateMode('board')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Board</span>
+        </button>
+      </div>
+
+      <div id="createPinPane">
+        <input
+          type="file"
+          id="galleryFileInput"
+          accept="image/*"
+          class="hidden"
+          onchange="handleGalleryUpload(event)"
+        />
+
+        <div class="upload-dropzone" id="uploadDropzone" onclick="document.getElementById('galleryFileInput').click()">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <p>Tap to select 4K photo from Gallery</p>
+          <span>Give your photo a custom name/caption & auto-arrange category</span>
+        </div>
+
+        <div class="upload-preview-box hidden" id="pinPreviewBox">
+          <img id="pinPreviewImg" src="" alt="Selected gallery wallpaper" />
+          <span class="res-pill" id="pinPreviewResBadge">4K</span>
+        </div>
+
+        <div class="auto-cat-banner hidden" id="autoCatBanner">
+          <span>Auto-arranged category</span>
+          <strong id="autoCatLabel">AMOLED</strong>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="pinTitleInput">Photo Name / Caption</label>
+          <input
+            class="solid-input"
+            type="text"
+            id="pinTitleInput"
+            placeholder="Caption your photo (e.g. Sunset Beach, Night Car, Mountain)"
+            oninput="recalculateAutoCategory()"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="pinCategorySelect">Category (Auto-Selected — Tap to Override)</label>
+          <select class="solid-select" id="pinCategorySelect">
+            <option value="AMOLED">AMOLED</option>
+            <option value="Nature">Nature</option>
+            <option value="Neon">Neon</option>
+            <option value="3D">3D</option>
+            <option value="Minimal">Minimal</option>
+            <option value="Photography">Photography</option>
+          </select>
+        </div>
+
+        <button class="primary-btn" onclick="publishPin()">Upload 4K Photo with Caption</button>
+      </div>
+
+      <div class="hidden" id="createCollagePane">
+        <input
+          type="file"
+          id="collageFileInput"
+          accept="image/*"
+          multiple
+          class="hidden"
+          onchange="handleCollageFiles(event)"
+        />
+
+        <div class="upload-dropzone" onclick="document.getElementById('collageFileInput').click()">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <p>Select 2 to 4 photos from Gallery</p>
+          <span>Creates a high-resolution 2160×2160 4K grid collage</span>
+        </div>
+
+        <div class="upload-preview-box hidden" id="collagePreviewBox">
+          <canvas id="collageCanvas"></canvas>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="collageTitleInput">Collage Caption / Name</label>
+          <input class="solid-input" type="text" id="collageTitleInput" placeholder="Name or caption your collage" />
+        </div>
+
+        <button class="primary-btn" onclick="publishCollage()">Create & Upload 4K Collage</button>
+      </div>
+
+      <div class="hidden" id="createBoardPane">
+        <div class="field-group">
+          <label class="field-label" for="boardNameInput">Board Name</label>
+          <input class="solid-input" type="text" id="boardNameInput" placeholder="e.g. 4K AMOLED, Travel Photos" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="boardDescInput">Description (Optional)</label>
+          <input class="solid-input" type="text" id="boardDescInput" placeholder="What type of wallpapers go here?" />
+        </div>
+
+        <button class="primary-btn" onclick="createBoard()">Create Board</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="preview-modal" id="previewModal">
+    <div class="preview-top">
+      <button class="solid-pill-btn" onclick="closePreview()">Back</button>
+      <button class="solid-pill-btn" id="previewLikeBtn" onclick="toggleCurrentLike()">Save</button>
+    </div>
+
+    <div class="preview-stage">
+      <div class="preview-glass-frame">
+        <img class="preview-img" id="previewImg" src="" alt="Wallpaper Full Preview" />
+      </div>
+    </div>
+
+    <div class="preview-controls">
+      <div class="preview-info">
+        <div>
+          <h3 id="previewTitle">Wallpaper</h3>
+          <span id="previewMeta">Original 4K Resolution</span>
+        </div>
+      </div>
+      <button class="primary-btn" onclick="downloadWallpaper()">Download Original Quality</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Uploaded</div>
+
+  <script>
+    const CREATOR_EMAIL = "satyajitnayak.in@gmail.com";
+
+    const VERIFIED_WALLPAPERS = [
+      {
+        id: 1,
+        title: "Starry Mountain Night",
+        category: "AMOLED",
+        tags: "mountain peak stars night sky dark amoled cosmos ridge summit",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 2,
+        title: "Tokyo Neon Street",
+        category: "Neon",
+        tags: "neon signs street night city cyberpunk glow lights alley japan",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 3,
+        title: "Misty Mountain Valley",
+        category: "Nature",
+        tags: "valley mountains fog mist forest trees river landscape nature",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 4,
+        title: "Iridescent Abstract Waves",
+        category: "3D",
+        tags: "abstract 3d render fluid waves colorful iridescent digital art",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×2160",
+        url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 5,
+        title: "Golden Desert Sand Dunes",
+        category: "Minimal",
+        tags: "desert sand dunes warm minimal ripples sahara landscape",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 6,
+        title: "Deep Space Galaxy Nebula",
+        category: "AMOLED",
+        tags: "space galaxy nebula stars cosmos universe dark amoled astronomy",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 7,
+        title: "Foggy Forest Ridge",
+        category: "Nature",
+        tags: "forest fog mist trees green hills woods nature landscape",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 8,
+        title: "Ocean Waves & Surf",
+        category: "Photography",
+        tags: "ocean waves sea water foam surf beach coastal photography",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 9,
+        title: "Night Sky Star Trails",
+        category: "AMOLED",
+        tags: "stars night sky dark amoled astronomy galaxy space",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 10,
+        title: "Colorful Fluid Gradient",
+        category: "3D",
+        tags: "gradient colors wave fluid 3d abstract vibrant art",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 11,
+        title: "Sunlight Through Forest Trees",
+        category: "Nature",
+        tags: "forest sunlight sunbeams trees woods green nature rays",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 12,
+        title: "Alpine Lake & Mountains",
+        category: "Photography",
+        tags: "lake water mountain reflection river valley scenery photography",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 13,
+        title: "Glowing City Skyline Night",
+        category: "Neon",
+        tags: "city buildings skyline lights night urban neon architecture",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 14,
+        title: "Smooth Gradient Aura",
+        category: "3D",
+        tags: "smooth gradient abstract soft glow 3d color background",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 15,
+        title: "Snowy Mountain & Lake",
+        category: "Nature",
+        tags: "snow mountain lake peaks winter cold nature landscape",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1493246507139-91e8fad2e17e?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 16,
+        title: "Earth From Orbit at Night",
+        category: "AMOLED",
+        tags: "earth space planet city lights night dark amoled orbit",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 17,
+        title: "Tropical Beach & Turquoise Sea",
+        category: "Minimal",
+        tags: "beach sea water sand coast minimal tropical ocean",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 18,
+        title: "Soft Clouds in Sky",
+        category: "Minimal",
+        tags: "clouds sky minimal airy soft blue white aesthetic",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 19,
+        title: "Vibrant Neon Gradient",
+        category: "Neon",
+        tags: "neon pink blue purple gradient glow bright colors",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 20,
+        title: "Sunset Meadow Hills",
+        category: "Photography",
+        tags: "hills grass sunset golden light fields landscape photography",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 21,
+        title: "Mist in Tall Pine Woods",
+        category: "Nature",
+        tags: "pine trees mist fog forest green nature wilderness",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 22,
+        title: "Digital Green Code Matrix",
+        category: "Neon",
+        tags: "code digital green tech cyber dark neon matrix",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=95"
+      },
+      {
+        id: 23,
+        title: "Geometric 3D Light Sculpture",
+        category: "3D",
+        tags: "geometric 3d shapes render abstract light art",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 24,
+        title: "Open Road Through Desert",
+        category: "Photography",
+        tags: "road highway desert horizon travel minimal photography",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "2160×3840",
+        url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1440&q=95"
+      },
+      {
+        id: 25,
+        title: "Rocky Mountain Summit",
+        category: "Photography",
+        tags: "rocks mountain cliffs peak ridge outdoor photography",
+        author: "Aura Wallpapers",
+        resBadge: "4K",
+        ratioLabel: "3840×2160",
+        url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=95"
+      }
+    ];
+
+    const CATEGORIES = ["All", "AMOLED", "Nature", "Neon", "3D", "Minimal", "Photography"];
+    const QUICK_TAGS = ["4K", "Mountain", "Neon", "Ocean", "Desert", "Space", "Forest", "3D"];
+
+    let brokenDefaultIds = new Set();
+    let userProfile = JSON.parse(localStorage.getItem("aura_black_profile") || "null");
+    let userUploads = [];
+    let userBoards = JSON.parse(localStorage.getItem("aura_user_boards") || "[]");
+    let savedIds = JSON.parse(localStorage.getItem("aura_saved_ids") || "[]");
+    let reportedIds = JSON.parse(localStorage.getItem("aura_reported_ids") || "[]");
+
+    let draftAvatarUrl = userProfile && userProfile.avatar ? userProfile.avatar : "";
+    let selectedVibe = userProfile && userProfile.vibe ? userProfile.vibe : "All";
+    let activeCat = "All";
+    let activeSavedCat = "All";
+    let currentView = "home";
+    let profileSubTab = "pins";
+    let activeWall = null;
+    let menuTargetWall = null;
+
+    let pendingPinDataUrl = "";
+    let pendingPinDimensions = "";
+    let pendingPinResBadge = "HD";
+    let pendingColorStats = null;
+    let pendingAutoTags = "";
+    let pendingCollageDataUrl = "";
+
+    const DB_NAME = "Aura4KWallpapersDB";
+    const STORE_NAME = "userPins";
+
+    function openPinsDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = e => resolve(e.target.result);
+        req.onerror = e => reject(e.target.error);
+      });
+    }
+
+    async function loadUserPinsFromDB() {
+      try {
+        const db = await openPinsDB();
+        return await new Promise(resolve => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const list = (req.result || []).sort((a, b) => b.id - a.id);
+            resolve(list);
+          };
+          req.onerror = () => resolve([]);
+        });
+      } catch {
+        return JSON.parse(localStorage.getItem("aura_user_pins") || "[]");
+      }
+    }
+
+    async function savePinToDB(pin) {
+      try {
+        const db = await openPinsDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).put(pin);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject();
+        });
+      } catch {
+        try {
+          localStorage.setItem("aura_user_pins", JSON.stringify(userUploads));
+        } catch (e) {}
+      }
+    }
+
+    async function deletePinFromDB(id) {
+      try {
+        const db = await openPinsDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch {}
+    }
+
+    function getAllWallpapers() {
+      const validDefaults = VERIFIED_WALLPAPERS.filter(w => !brokenDefaultIds.has(w.id));
+      return [...userUploads, ...validDefaults];
+    }
+
+    function handleImgError(id, imgEl) {
+      brokenDefaultIds.add(id);
+      const card = imgEl.closest(".wall-item");
+      if (card) card.remove();
+    }
+
+    async function init() {
+      if (navigator.storage && navigator.storage.persist) {
+        try {
+          await navigator.storage.persist();
+        } catch (e) {}
+      }
+      userUploads = await loadUserPinsFromDB();
+      renderAvatarBox(document.getElementById("setupAvatarBox"), draftAvatarUrl, userProfile?.name || "A");
+      if (userProfile && userProfile.name) {
+        activeCat = userProfile.vibe || "All";
+        enterMainApp();
+      } else {
+        showWelcomeGate();
+      }
+    }
+
+    function openSettingsSheet() {
+      document.getElementById("settingsSheetBackdrop").classList.add("open");
+    }
+
+    function closeSettingsSheet() {
+      document.getElementById("settingsSheetBackdrop").classList.remove("open");
+    }
+
+    function sendFeedbackViaGmail() {
+      const feedback = document.getElementById("feedbackTextInput").value.trim();
+      if (!feedback) {
+        showToast("Please type your feedback first");
+        return;
+      }
+
+      const senderName = userProfile && userProfile.name ? userProfile.name : "Aura Wallpapers User";
+      const subject = encodeURIComponent(`Aura Wallpapers Feedback from ${senderName}`);
+      const body = encodeURIComponent(`From: ${senderName}\n\nFeedback:\n${feedback}`);
+      const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CREATOR_EMAIL)}&su=${subject}&body=${body}`;
+
+      const opened = window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        window.location.href = `mailto:${CREATOR_EMAIL}?subject=${subject}&body=${body}`;
+      }
+
+      document.getElementById("feedbackTextInput").value = "";
+      showToast(`Opening Gmail to ${CREATOR_EMAIL}`);
+    }
+
+    function renderAvatarBox(el, avatarUrl, nameText) {
+      if (!el) return;
+      const letter = (nameText || "A").trim().charAt(0).toUpperCase() || "A";
+      if (avatarUrl) {
+        el.innerHTML = `<img src="${avatarUrl}" alt="Profile picture" />`;
+      } else {
+        el.textContent = letter;
+      }
+    }
+
+    function syncSetupInitial() {
+      const nameVal = document.getElementById("userNameInput").value;
+      renderAvatarBox(document.getElementById("setupAvatarBox"), draftAvatarUrl, nameVal);
+    }
+
+    function handleProfilePicUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxSide = 480;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+
+          draftAvatarUrl = canvas.toDataURL("image/jpeg", 0.88);
+          const nameVal = document.getElementById("userNameInput").value || userProfile?.name || "A";
+          renderAvatarBox(document.getElementById("setupAvatarBox"), draftAvatarUrl, nameVal);
+
+          if (userProfile) {
+            userProfile.avatar = draftAvatarUrl;
+            try {
+              localStorage.setItem("aura_black_profile", JSON.stringify(userProfile));
+            } catch (err) {}
+            renderAvatarBox(document.getElementById("profileAvatarBox"), draftAvatarUrl, userProfile.name);
+            showToast("Profile picture updated");
+          } else {
+            showToast("Profile picture added");
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showWelcomeGate() {
+      document.getElementById("welcomeGate").classList.remove("hidden");
+      document.getElementById("mainApp").classList.add("hidden");
+      if (userProfile) {
+        document.getElementById("userNameInput").value = userProfile.name || "";
+        draftAvatarUrl = userProfile.avatar || "";
+      }
+      renderAvatarBox(
+        document.getElementById("setupAvatarBox"),
+        draftAvatarUrl,
+        document.getElementById("userNameInput").value || "A"
+      );
+    }
+
+    function selectVibe(btn, vibe) {
+      selectedVibe = vibe;
+      document.querySelectorAll(".style-pill").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function createProfileAndEnter() {
+      const nameVal = document.getElementById("userNameInput").value.trim();
+      const errEl = document.getElementById("nameError");
+
+      if (!nameVal) {
+        errEl.textContent = "Please enter your name.";
+        return;
+      }
+
+      errEl.textContent = "";
+      userProfile = {
+        name: nameVal,
+        vibe: selectedVibe,
+        avatar: draftAvatarUrl
+      };
+      try {
+        localStorage.setItem("aura_black_profile", JSON.stringify(userProfile));
+      } catch (err) {}
+      activeCat = userProfile.vibe || "All";
+
+      enterMainApp();
+      showToast(`Welcome to Aura Wallpapers, ${userProfile.name}`);
+    }
+
+    function editProfileName() {
+      showWelcomeGate();
+      setTimeout(() => document.getElementById("userNameInput").focus(), 60);
+    }
+
+    function enterMainApp() {
+      document.getElementById("welcomeGate").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+
+      renderAvatarBox(document.getElementById("profileAvatarBox"), userProfile.avatar, userProfile.name);
+      document.getElementById("displayProfileName").textContent = userProfile.name;
+      document.getElementById("displayProfileMeta").textContent = `4K Creator • Favorite: ${userProfile.vibe || "All"}`;
+
+      renderCats();
+      renderQuickTags();
+      switchView("home");
+    }
+
+    function switchView(view) {
+      currentView = view;
+
+      document.getElementById("capHome").classList.toggle("active", view === "home");
+      document.getElementById("capSearch").classList.toggle("active", view === "search");
+      document.getElementById("capProfile").classList.toggle("active", view === "profile");
+
+      document.getElementById("viewHome").classList.toggle("hidden", view !== "home");
+      document.getElementById("viewSearch").classList.toggle("hidden", view !== "search");
+      document.getElementById("viewProfile").classList.toggle("hidden", view !== "profile");
+
+      document.getElementById("catList").classList.toggle("hidden", view !== "home");
+      document.getElementById("searchPanel").classList.toggle("hidden", view !== "search");
+
+      const badge = document.getElementById("headerBadge");
+      const hint = document.getElementById("headerHint");
+
+      if (view === "home") {
+        badge.textContent = "Home";
+        hint.textContent = "4K • Smart Search";
+      } else if (view === "search") {
+        badge.textContent = "Search";
+        hint.textContent = "All Captions";
+        setTimeout(() => document.getElementById("searchInput").focus(), 60);
+      } else {
+        badge.textContent = "Profile";
+        hint.textContent = userProfile ? userProfile.name : "";
+      }
+
+      renderAllViews();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCats() {
+      document.getElementById("catList").innerHTML = CATEGORIES.map(c => `
+        <button class="cat-chip ${c === activeCat ? "active" : ""}" onclick="pickCat('${c}')">${c}</button>
+      `).join("");
+    }
+
+    function pickCat(c) {
+      activeCat = c;
+      renderCats();
+      renderHomeGrid();
+    }
+
+    function renderQuickTags() {
+      document.getElementById("quickTags").innerHTML = QUICK_TAGS.map(t => `
+        <button class="cat-chip" onclick="applyQuickTag('${t}')">${t}</button>
+      `).join("");
+    }
+
+    function applyQuickTag(tag) {
+      document.getElementById("searchInput").value = tag;
+      renderSearchGrid();
+    }
+
+    function createCardHTML(w) {
+      const liked = savedIds.includes(w.id);
+      const resTag = w.resBadge ? `<span class="res-pill">${w.resBadge}</span>` : "";
+      return `
+        <div class="wall-item" onclick="openPreview(${w.id})">
+          <div class="wall-img-wrap">
+            ${resTag}
+            <img src="${w.url}" alt="${w.title}" loading="lazy" onerror="handleImgError(${w.id}, this)" />
+          </div>
+          <div class="wall-meta">
+            <div style="min-width: 0;">
+              <div class="wall-title">${w.title}</div>
+              <div class="wall-sub">${w.category} • ${w.ratioLabel || "Original"}</div>
+            </div>
+            <div class="post-actions">
+              <button class="dots-btn" onclick="openPostMenu(${w.id}, event)" aria-label="Post options">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="5" cy="12" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="19" cy="12" r="2"></circle>
+                </svg>
+              </button>
+              <button class="like-btn ${liked ? "liked" : ""}" onclick="toggleSave(${w.id}, event)" aria-label="Like">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeGrid() {
+      const all = getAllWallpapers();
+      const list = all.filter(w => activeCat === "All" || w.category === activeCat);
+      const grid = document.getElementById("homeGrid");
+      grid.innerHTML = list.length
+        ? list.map(createCardHTML).join("")
+        : `<div class="empty-msg">No wallpapers in "${activeCat}" yet. Tap + at the top right to upload one.</div>`;
+    }
+
+    function renderSearchGrid() {
+      const rawQ = document.getElementById("searchInput").value.trim().toLowerCase();
+      const tokens = rawQ.split(/\s+/).filter(Boolean);
+      const all = getAllWallpapers();
+
+      const list = all.filter(w => {
+        if (!tokens.length) return true;
+        const searchable = `${w.title} ${w.category} ${w.tags || ""} ${w.ratioLabel || ""} ${w.resBadge || ""} ${w.author || ""}`.toLowerCase();
+        return tokens.every(tok => searchable.includes(tok));
+      });
+
+      const grid = document.getElementById("searchGrid");
+      grid.innerHTML = list.length
+        ? list.map(createCardHTML).join("")
+        : `<div class="empty-msg">No wallpapers matched "${rawQ}".</div>`;
+    }
+
+    function switchProfileTab(tab) {
+      profileSubTab = tab;
+      document.getElementById("pTabPins").classList.toggle("active", tab === "pins");
+      document.getElementById("pTabSaved").classList.toggle("active", tab === "saved");
+      document.getElementById("pTabBoards").classList.toggle("active", tab === "boards");
+      renderProfileView();
+    }
+
+    function pickSavedCat(cat) {
+      activeSavedCat = cat;
+      renderProfileView();
+    }
+
+    function renderProfileView() {
+      const all = getAllWallpapers();
+      const savedList = all.filter(w => savedIds.includes(w.id));
+
+      document.getElementById("statPins").textContent = userUploads.length;
+      document.getElementById("statSaved").textContent = savedList.length;
+      document.getElementById("statBoards").textContent = userBoards.length;
+
+      const area = document.getElementById("profileContentArea");
+      if (profileSubTab === "pins") {
+        area.innerHTML = userUploads.length
+          ? `<div class="masonry" style="padding:0;">${userUploads.map(createCardHTML).join("")}</div>`
+          : `<div class="empty-msg">No uploaded 4K pins yet. Tap the + icon at the top right to upload from your gallery.</div>`;
+      } else if (profileSubTab === "saved") {
+        if (!savedList.length) {
+          area.innerHTML = `<div class="empty-msg">No saved wallpapers yet. Tap the heart or Save icon on any wallpaper to auto-categorize it here.</div>`;
+          return;
+        }
+
+        const counts = {};
+        savedList.forEach(item => {
+          const catName = item.category || "Photography";
+          counts[catName] = (counts[catName] || 0) + 1;
+        });
+
+        const availableCats = ["All", ...Object.keys(counts)];
+        if (!availableCats.includes(activeSavedCat)) {
+          activeSavedCat = "All";
+        }
+
+        const catBarHtml = `
+          <div class="saved-cat-bar">
+            ${availableCats.map(cat => {
+              const countLabel = cat === "All" ? savedList.length : counts[cat];
+              return `<button class="saved-cat-pill ${activeSavedCat === cat ? "active" : ""}" onclick="pickSavedCat('${cat}')">${cat} (${countLabel})</button>`;
+            }).join("")}
+          </div>
+        `;
+
+        const filteredSaved = activeSavedCat === "All"
+          ? savedList
+          : savedList.filter(w => (w.category || "Photography") === activeSavedCat);
+
+        area.innerHTML = `
+          ${catBarHtml}
+          <div class="masonry" style="padding:0;">${filteredSaved.map(createCardHTML).join("")}</div>
+        `;
+      } else {
+        area.innerHTML = userBoards.length
+          ? `<div class="boards-list">${userBoards.map(b => `
+              <div class="board-card">
+                <h4>${b.name}</h4>
+                <p>${(b.wallIds && b.wallIds.length) ? `${b.wallIds.length} pins • ` : ""}${b.desc || "Custom wallpaper board"}</p>
+              </div>
+            `).join("")}</div>`
+          : `<div class="empty-msg">No boards created yet. Tap + and choose Board to create one.</div>`;
+      }
+    }
+
+    function renderAllViews() {
+      renderHomeGrid();
+      renderSearchGrid();
+      renderProfileView();
+    }
+
+    function toggleSave(id, e) {
+      if (e) e.stopPropagation();
+      const wall = getAllWallpapers().find(w => w.id === id);
+      const alreadySaved = savedIds.includes(id);
+      savedIds = alreadySaved ? savedIds.filter(x => x !== id) : [...savedIds, id];
+      localStorage.setItem("aura_saved_ids", JSON.stringify(savedIds));
+      renderAllViews();
+      syncLikeButton();
+
+      if (!alreadySaved && wall && e) {
+        showToast(`Saved to ${wall.category} in Profile`);
+      }
+      return !alreadySaved;
+    }
+
+    function openPostMenu(id, e) {
+      if (e) e.stopPropagation();
+      const wall = getAllWallpapers().find(w => w.id === id);
+      if (!wall) return;
+
+      menuTargetWall = wall;
+      document.getElementById("postMenuTitle").textContent = wall.title;
+
+      const isSaved = savedIds.includes(wall.id);
+      const isUserPin = userUploads.some(u => u.id === wall.id);
+
+      let optionsHtml = `
+        <button class="menu-option-btn ${isSaved ? "saved-active" : ""}" onclick="menuActionSavePin()">
+          <span class="menu-option-left">
+            <span class="menu-icon-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17v5"></path>
+                <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+              </svg>
+            </span>
+            <span>${isSaved ? "Saved" : "Save"}</span>
+          </span>
+          <span style="font-size:0.75rem;color:var(--muted);">${isSaved ? wall.category : `Pin to ${wall.category}`}</span>
+        </button>
+
+        <button class="menu-option-btn" onclick="menuActionShare()">
+          <span class="menu-option-left">
+            <span class="menu-icon-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </span>
+            <span>Share</span>
+          </span>
+          <span style="font-size:0.75rem;color:var(--muted);">Send</span>
+        </button>
+
+        <button class="menu-option-btn" onclick="menuActionDownload()">
+          <span class="menu-option-left">
+            <span class="menu-icon-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </span>
+            <span>Download Image</span>
+          </span>
+          <span style="font-size:0.75rem;color:var(--muted);">Original</span>
+        </button>
+
+        <button class="menu-option-btn danger" onclick="menuActionReport()">
+          <span class="menu-option-left">
+            <span class="menu-icon-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+              </svg>
+            </span>
+            <span>Report</span>
+          </span>
+          <span style="font-size:0.75rem;">Flag</span>
+        </button>
+      `;
+
+      if (isUserPin) {
+        optionsHtml += `
+          <button class="menu-option-btn danger" onclick="menuActionDeletePin()">
+            <span class="menu-option-left">
+              <span class="menu-icon-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path>
+                  <path d="M14 11v6"></path>
+                </svg>
+              </span>
+              <span>Delete My Pin</span>
+            </span>
+          </button>
+        `;
+      }
+
+      document.getElementById("postMenuOptions").innerHTML = optionsHtml;
+      document.getElementById("postMenuBackdrop").classList.add("open");
+    }
+
+    function closePostMenu() {
+      document.getElementById("postMenuBackdrop").classList.remove("open");
+    }
+
+    function menuActionSavePin() {
+      if (!menuTargetWall) return;
+      const cat = menuTargetWall.category || "Saved";
+      const nowSaved = toggleSave(menuTargetWall.id);
+      closePostMenu();
+      showToast(nowSaved ? `Saved under ${cat} in Profile` : "Removed from Saved");
+    }
+
+    async function menuActionShare() {
+      if (!menuTargetWall) return;
+      const wall = menuTargetWall;
+      closePostMenu();
+
+      const shareData = {
+        title: `${wall.title} — Aura Wallpapers`,
+        text: `Check out "${wall.title}" (${wall.category} • ${wall.ratioLabel}) on Aura Wallpapers`,
+        url: wall.url.startsWith("http") ? wall.url : window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {}
+      }
+
+      try {
+        await navigator.clipboard.writeText(`${shareData.title} - ${shareData.url}`);
+        showToast("Share link copied to clipboard");
+      } catch (e) {
+        showToast("Ready to share");
+      }
+    }
+
+    function menuActionDownload() {
+      if (!menuTargetWall) return;
+      activeWall = menuTargetWall;
+      closePostMenu();
+      downloadWallpaper();
+    }
+
+    function menuActionReport() {
+      if (!menuTargetWall) return;
+      if (!reportedIds.includes(menuTargetWall.id)) {
+        reportedIds.push(menuTargetWall.id);
+        localStorage.setItem("aura_reported_ids", JSON.stringify(reportedIds));
+      }
+      closePostMenu();
+      showToast(`Reported "${menuTargetWall.title}" for review`);
+    }
+
+    async function menuActionDeletePin() {
+      if (!menuTargetWall) return;
+      const delId = menuTargetWall.id;
+      userUploads = userUploads.filter(u => u.id !== delId);
+      savedIds = savedIds.filter(s => s !== delId);
+      await deletePinFromDB(delId);
+      localStorage.setItem("aura_saved_ids", JSON.stringify(savedIds));
+      closePostMenu();
+      renderAllViews();
+      showToast("Pin deleted");
+    }
+
+    function openCreateSheet() {
+      setCreateMode("pin");
+      document.getElementById("createSheetBackdrop").classList.add("open");
+    }
+
+    function closeCreateSheet() {
+      document.getElementById("createSheetBackdrop").classList.remove("open");
+    }
+
+    function setCreateMode(mode) {
+      document.getElementById("togPin").classList.toggle("active", mode === "pin");
+      document.getElementById("togCollage").classList.toggle("active", mode === "collage");
+      document.getElementById("togBoard").classList.toggle("active", mode === "board");
+
+      document.getElementById("createPinPane").classList.toggle("hidden", mode !== "pin");
+      document.getElementById("createCollagePane").classList.toggle("hidden", mode !== "collage");
+      document.getElementById("createBoardPane").classList.toggle("hidden", mode !== "board");
+    }
+
+    function analyzeImageColors(img) {
+      const sampleCanvas = document.createElement("canvas");
+      const size = 64;
+      sampleCanvas.width = size;
+      sampleCanvas.height = size;
+      const ctx = sampleCanvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, size, size);
+      const data = ctx.getImageData(0, 0, size, size).data;
+
+      let darkPixels = 0;
+      let neonPixels = 0;
+      let greenBluePixels = 0;
+      let totalSat = 0;
+      const total = size * size;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        const sat = max === 0 ? 0 : (max - min) / max;
+
+        totalSat += sat;
+        if (lum < 28) darkPixels++;
+        if (sat > 0.72 && max > 170 && (r > 180 || b > 180)) neonPixels++;
+        if ((g > r + 15 && g > 70) || (b > r + 20 && b > 90 && sat < 0.72)) greenBluePixels++;
+      }
+
+      return {
+        darkRatio: darkPixels / total,
+        neonRatio: neonPixels / total,
+        natureRatio: greenBluePixels / total,
+        avgSat: totalSat / total
+      };
+    }
+
+    function autoClassifyPhoto(textInput, stats) {
+      const text = (textInput || "").toLowerCase();
+      let detected = "Photography";
+      let extraTags = [];
+
+      if (/\b(amoled|oled|black|dark|night|space|galaxy|stars|midnight|shadow)\b/.test(text)) {
+        detected = "AMOLED";
+        extraTags.push("amoled dark black night oled");
+      } else if (/\b(nature|forest|tree|mountain|ocean|sea|sky|sunset|flower|beach|river|valley|hill|leaf)\b/.test(text)) {
+        detected = "Nature";
+        extraTags.push("nature landscape outdoor earth");
+      } else if (/\b(neon|cyberpunk|glow|synthwave|vaporwave|led|laser|city|nightlife)\b/.test(text)) {
+        detected = "Neon";
+        extraTags.push("neon glow vibrant cyberpunk");
+      } else if (/\b(3d|render|blender|abstract|cgi|geometric|glass|wave|fluid|gradient)\b/.test(text)) {
+        detected = "3D";
+        extraTags.push("3d render abstract digital");
+      } else if (/\b(minimal|minimalist|clean|simple|pastel|aesthetic|monochrome|desert|sand)\b/.test(text)) {
+        detected = "Minimal";
+        extraTags.push("minimal clean simple aesthetic");
+      } else if (stats) {
+        if (stats.darkRatio > 0.52) {
+          detected = "AMOLED";
+          extraTags.push("amoled dark black");
+        } else if (stats.neonRatio > 0.16) {
+          detected = "Neon";
+          extraTags.push("neon vibrant glow");
+        } else if (stats.natureRatio > 0.34) {
+          detected = "Nature";
+          extraTags.push("nature outdoor landscape");
+        } else if (stats.avgSat < 0.24) {
+          detected = "Minimal";
+          extraTags.push("minimal clean");
+        } else {
+          detected = "Photography";
+          extraTags.push("photography camera photo");
+        }
+      }
+
+      return { category: detected, autoTags: extraTags.join(" ") };
+    }
+
+    function recalculateAutoCategory() {
+      if (!pendingPinDataUrl) return;
+      const title = document.getElementById("pinTitleInput").value;
+      const res = autoClassifyPhoto(title, pendingColorStats);
+      pendingAutoTags = res.autoTags;
+      document.getElementById("pinCategorySelect").value = res.category;
+      document.getElementById("autoCatLabel").textContent = res.category;
+    }
+
+    function getResolutionBadge(w, h) {
+      const longEdge = Math.max(w, h);
+      if (longEdge >= 7000) return "8K";
+      if (longEdge >= 3200) return "4K";
+      if (longEdge >= 2200) return "2K";
+      if (longEdge >= 1600) return "FHD";
+      return "HD";
+    }
+
+    function handleGalleryUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const fullDataUrl = e.target.result;
+        const img = new Image();
+        img.onload = function() {
+          pendingPinDataUrl = fullDataUrl;
+          pendingPinDimensions = `${img.width}×${img.height}`;
+          pendingPinResBadge = getResolutionBadge(img.width, img.height);
+          pendingColorStats = analyzeImageColors(img);
+
+          const cleanFileName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ");
+          const titleInput = document.getElementById("pinTitleInput");
+          if (!titleInput.value) {
+            titleInput.value = cleanFileName;
+          }
+
+          const classified = autoClassifyPhoto(titleInput.value, pendingColorStats);
+          pendingAutoTags = classified.autoTags;
+
+          document.getElementById("pinPreviewImg").src = pendingPinDataUrl;
+          document.getElementById("pinPreviewResBadge").textContent = `${pendingPinResBadge} (${pendingPinDimensions})`;
+          document.getElementById("pinPreviewBox").classList.remove("hidden");
+
+          document.getElementById("pinCategorySelect").value = classified.category;
+          document.getElementById("autoCatLabel").textContent = classified.category;
+          document.getElementById("autoCatBanner").classList.remove("hidden");
+          titleInput.focus();
+        };
+        img.src = fullDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function publishPin() {
+      if (!pendingPinDataUrl) {
+        showToast("Select a photo from your gallery first");
+        return;
+      }
+
+      const captionName = document.getElementById("pinTitleInput").value.trim() || "4K Wallpaper";
+      const category = document.getElementById("pinCategorySelect").value;
+      const authorName = userProfile ? userProfile.name : "Creator";
+
+      const newPin = {
+        id: Date.now(),
+        title: captionName,
+        category,
+        tags: `${captionName} ${category} ${pendingAutoTags} ${pendingPinResBadge} ${authorName} 4k wallpaper photo caption`.toLowerCase(),
+        author: authorName,
+        resBadge: pendingPinResBadge,
+        ratioLabel: pendingPinDimensions || "4K",
+        url: pendingPinDataUrl
+      };
+
+      userUploads.unshift(newPin);
+      await savePinToDB(newPin);
+
+      pendingPinDataUrl = "";
+      pendingPinDimensions = "";
+      pendingColorStats = null;
+      document.getElementById("pinPreviewBox").classList.add("hidden");
+      document.getElementById("autoCatBanner").classList.add("hidden");
+      document.getElementById("pinTitleInput").value = "";
+      document.getElementById("galleryFileInput").value = "";
+
+      closeCreateSheet();
+      activeCat = category;
+      renderCats();
+      switchView("home");
+      showToast(`Uploaded "${captionName}" under ${category}`);
+    }
+
+    function handleCollageFiles(event) {
+      const files = Array.from(event.target.files).slice(0, 4);
+      if (files.length < 2) {
+        showToast("Pick at least 2 photos for a collage");
+        return;
+      }
+
+      Promise.all(files.map(file => new Promise(resolve => {
+        const r = new FileReader();
+        r.onload = e => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.src = e.target.result;
+        };
+        r.readAsDataURL(file);
+      }))).then(images => {
+        const canvas = document.getElementById("collageCanvas");
+        const size = 2160;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, size, size);
+
+        const gap = 14;
+        const half = (size - gap) / 2;
+
+        images.forEach((im, i) => {
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          const x = col * (half + gap);
+          const y = images.length === 2 ? 0 : row * (half + gap);
+          const cellW = half;
+          const cellH = images.length === 2 ? size : half;
+
+          const scale = Math.max(cellW / im.width, cellH / im.height);
+          const sw = cellW / scale;
+          const sh = cellH / scale;
+          const sx = (im.width - sw) / 2;
+          const sy = (im.height - sh) / 2;
+          ctx.drawImage(im, sx, sy, sw, sh, x, y, cellW, cellH);
+        });
+
+        pendingCollageDataUrl = canvas.toDataURL("image/jpeg", 0.94);
+        document.getElementById("collagePreviewBox").classList.remove("hidden");
+      });
+    }
+
+    async function publishCollage() {
+      if (!pendingCollageDataUrl) {
+        showToast("Select 2 to 4 gallery photos first");
+        return;
+      }
+
+      const captionName = document.getElementById("collageTitleInput").value.trim() || "4K Collage";
+      const authorName = userProfile ? userProfile.name : "Creator";
+      const newCollage = {
+        id: Date.now(),
+        title: captionName,
+        category: "Photography",
+        tags: `${captionName} collage grid 4k ${authorName}`.toLowerCase(),
+        author: authorName,
+        resBadge: "4K",
+        ratioLabel: "2160×2160",
+        url: pendingCollageDataUrl
+      };
+
+      userUploads.unshift(newCollage);
+      await savePinToDB(newCollage);
+
+      pendingCollageDataUrl = "";
+      document.getElementById("collagePreviewBox").classList.add("hidden");
+      document.getElementById("collageTitleInput").value = "";
+      document.getElementById("collageFileInput").value = "";
+
+      closeCreateSheet();
+      switchView("home");
+      showToast(`Published "${captionName}"`);
+    }
+
+    function createBoard() {
+      const name = document.getElementById("boardNameInput").value.trim();
+      const desc = document.getElementById("boardDescInput").value.trim();
+      if (!name) {
+        showToast("Enter a board name");
+        return;
+      }
+
+      userBoards.unshift({ id: Date.now(), name, desc, wallIds: [] });
+      localStorage.setItem("aura_user_boards", JSON.stringify(userBoards));
+
+      document.getElementById("boardNameInput").value = "";
+      document.getElementById("boardDescInput").value = "";
+      closeCreateSheet();
+      switchView("profile");
+      switchProfileTab("boards");
+      showToast(`Board "${name}" created`);
+    }
+
+    function openPreview(id) {
+      activeWall = getAllWallpapers().find(w => w.id === id);
+      if (!activeWall) return;
+      document.getElementById("previewImg").src = activeWall.url;
+      document.getElementById("previewTitle").textContent = activeWall.title;
+      document.getElementById("previewMeta").textContent =
+        `${activeWall.category} • ${activeWall.resBadge || "4K"} (${activeWall.ratioLabel || "Original"}) • By ${activeWall.author || "Aura Wallpapers"}`;
+      syncLikeButton();
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.remove("open");
+    }
+
+    function toggleCurrentLike() {
+      if (!activeWall) return;
+      const nowSaved = toggleSave(activeWall.id);
+      if (nowSaved) {
+        showToast(`Saved to ${activeWall.category} in Profile`);
+      }
+    }
+
+    function syncLikeButton() {
+      if (!activeWall) return;
+      const btn = document.getElementById("previewLikeBtn");
+      btn.textContent = savedIds.includes(activeWall.id) ? "Saved" : "Save";
+    }
+
+    async function downloadWallpaper() {
+      if (!activeWall) return;
+      showToast("Downloading original 4K image...");
+      try {
+        if (activeWall.url.startsWith("data:")) {
+          const a = document.createElement("a");
+          a.href = activeWall.url;
+          a.download = `${activeWall.title.toLowerCase().replace(/\s+/g, "-")}-4k.jpg`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("4K image downloaded");
+          return;
+        }
+        const res = await fetch(activeWall.url);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${activeWall.title.toLowerCase().replace(/\s+/g, "-")}-4k.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("4K image downloaded");
+      } catch {
+        window.open(activeWall.url, "_blank");
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    init();
+  </script>
+</body>
+</html>
